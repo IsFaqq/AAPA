@@ -4,6 +4,10 @@ Official code release for **AAPA: Adversarially Anchored Preference Alignment fo
 
 AAPA augments GRPO-style post-training with a sentence-level adversarial anchoring signal. This repository focuses on the A-GRPO implementation built on top of `verl`, and supports Qwen3 and Qwen3.5 training. A-SFT and A-CHORD were implemented on different training frameworks; interested users can adapt them by following the AAPA-specific changes released here.
 
+Paper: https://arxiv.org/abs/2509.25148
+
+Hugging Face paper page: https://huggingface.co/papers/2509.25148
+
 Hugging Face collection: https://huggingface.co/collections/Jingleqian/aapa-6a323ffa0f9672d4662e0200
 
 ## News
@@ -41,23 +45,10 @@ Each training split contains 500 sampled examples, and `test.parquet` contains 1
 
 We release two A-GRPO checkpoints on Hugging Face:
 
-```text
-Jingleqian/AAPA-06B
-Jingleqian/AAPA-8B
-```
+- [Jingleqian/AAPA-06B](https://huggingface.co/Jingleqian/AAPA-06B)
+- [Jingleqian/AAPA-8B](https://huggingface.co/Jingleqian/AAPA-8B)
 
 These checkpoints are not stored in this GitHub repository. Download them from Hugging Face when running inference or evaluation.
-
-Example:
-
-```python
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
-model_id = "Jingleqian/AAPA-8B"
-
-tokenizer = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(model_id)
-```
 
 ## Training Example
 
@@ -104,13 +95,17 @@ bash scripts/train_grpo_08b_ifbench_bge_m3.sh
 
 POLAR or other external discriminators can follow the same pattern as the BGE-M3 script: run the discriminator as a service, set the corresponding `sim_cal_method`, `adv_model_name`, `adv_ip`, and `adv_port`, and keep the AAPA actor-side loss configuration unchanged.
 
+## Acknowledgements
+
+This codebase builds on the excellent open-source `verl` framework. We also thank the authors and maintainers of POLAR, BGE-M3, Qwen, Hugging Face Transformers, vLLM, and related open-source projects that make this research possible.
+
 ## Citation
 
 ```bibtex
-@article{aapa2026,
+@article{aapa2025,
   title={AAPA: Adversarially Anchored Preference Alignment for Post-Training of Large Language Models},
-  author={},
-  journal={arXiv preprint},
-  year={2026}
+  author={Faqiang Qian and Kang An and Weikun Zhang and Ziliang Wang and Xuhui Zheng and Liangjian Wen and Yong Dai and Mengya Gao and Yichao Wu},
+  journal={arXiv preprint arXiv:2509.25148},
+  year={2025}
 }
 ```
